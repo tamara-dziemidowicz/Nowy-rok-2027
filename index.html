@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hej 2027! · Radosna Kartka na Facebooka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-warm-1: #fff6ea;
+      --bg-warm-2: #ffe5d4;
+      --bg-warm-3: #ffd9e2;
+      --ink: #2a2138;
+      --muted: #6c5b75;
+      --coral: #ff5e5b;
+      --tangerine: #ff9f43;
+      --sun: #ffd166;
+      --teal: #18b8a6;
+      --panel-bg: rgba(255, 255, 255, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 214, 112, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(220, 56, 78, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(22, 138, 108, 0.28) 0%, transparent 50%),
+        linear-gradient(155deg, #2b0f18 0%, #1b2838 55%, #122b26 100%);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Full-viewport layout — fits 100% without scrolling */
+    .studio-shell {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      padding: clamp(6px, 1.2vmin, 14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(6px, 1vh, 11px);
+    }
+
+    /* 1. Top Toolbar: Upbeat Wish Switcher */
+    .top-toolbar {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--panel-bg);
+      border: 1.5px solid rgba(255, 159, 67, 0.35);
+      border-radius: 999px;
+      padding: 5px 10px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(255, 118, 92, 0.12);
+    }
+
+    .toolbar-label {
+      font-size: clamp(0.64rem, 1.1vw, 0.74rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--coral);
+      padding-left: 8px;
+      font-weight: 700;
+    }
+
+    .style-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px solid rgba(42, 33, 56, 0.12);
+      color: var(--muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.64rem, 1.05vw, 0.74rem);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--ink);
+      border-color: var(--tangerine);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--coral), var(--tangerine));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(255, 94, 91, 0.32);
+    }
+
+    /* 2. Center Square HD Facebook Card Stage */
+    .stage-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-frame {
+      position: relative;
+      height: 100%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: min(100%, 100dvh - 145px);
+      border-radius: clamp(16px, 2.2vmin, 26px);
+      overflow: hidden;
+      border: 3px solid rgba(255, 224, 146, 0.82);
+      box-shadow:
+        0 20px 52px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(255, 209, 102, 0.25);
+      cursor: pointer;
+    }
+
+    #fbCardCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tap-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(255, 94, 91, 0.35);
+      color: var(--coral);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(42, 33, 56, 0.12);
+    }
+
+    /* 3. Bottom Export Bar: Direct PNG & Video Download for Facebook */
+    .bottom-toolbar {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.68rem, 1.15vw, 0.78rem);
+      font-weight: 700;
+      padding: 10px 17px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1.5px solid rgba(42, 33, 56, 0.14);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(42, 33, 56, 0.08);
+    }
+
+    .action-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(42, 33, 56, 0.14);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .action-btn.primary-png {
+      background: linear-gradient(135deg, #ff5e5b 0%, #ff9f43 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(255, 94, 91, 0.34);
+    }
+
+    .action-btn.primary-video {
+      background: linear-gradient(135deg, #18b8a6 0%, #2ec4b6 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(24, 184, 166, 0.3);
+    }
+
+    .action-btn.recording {
+      background: linear-gradient(135deg, #e63946, #ff5e5b);
+      color: #ffffff;
+      animation: recPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(230, 57, 70, 0.45); }
+      50% { box-shadow: 0 0 24px rgba(230, 57, 70, 0.85); }
+    }
+
+    /* Friendly Toast Notification (no alert!) */
+    .toast-box {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-130%);
+      z-index: 20;
+      background: #2a2138;
+      color: #fff6ea;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 14px 32px rgba(42, 33, 56, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast-box.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 580px) {
+      .top-toolbar {
+        justify-content: center;
+        border-radius: 16px;
+        padding: 4px 8px;
+        gap: 4px;
+      }
+      .pill-btn {
+        padding: 5px 9px;
+      }
+      .action-btn {
+        padding: 7px 12px;
+      }
+      .canvas-frame {
+        max-width: min(100%, 100dvh - 185px);
+      }
+      .toolbar-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <div class="studio-shell">
+    <!-- 1. Choose Joyful, Informal Wish -->
+    <header class="top-toolbar">
+      <span class="toolbar-label">☀️ Klimat życzeń</span>
+      <div class="style-pills" role="group" aria-label="Wybierz tekst życzeń">
+        <button type="button" class="pill-btn active" data-style="0">☀️ Na dobry vibe</button>
+        <button type="button" class="pill-btn" data-style="1">🥂 Z uśmiechem</button>
+        <button type="button" class="pill-btn" data-style="2">🎉 Na przygodę</button>
+      </div>
+    </header>
+
+    <!-- 2. Square 1080x1080 HD Joyful Facebook Card -->
+    <main class="stage-wrap">
+      <div class="canvas-frame" id="canvasFrame" title="Kliknij, aby odpalić fajerwerki!">
+        <canvas id="fbCardCanvas" width="1080" height="1080"></canvas>
+        <div class="tap-badge">🎆 Kliknij kartkę — fajerwerki!</div>
+      </div>
+    </main>
+
+    <!-- 3. Direct Export Buttons for Facebook -->
+    <footer class="bottom-toolbar">
+      <button type="button" id="confettiBtn" class="action-btn">🎆 Fajerwerki & konfetti</button>
+      <button type="button" id="downloadPngBtn" class="action-btn primary-png">📷 Pobierz obrazek (PNG)</button>
+      <button type="button" id="recordVideoBtn" class="action-btn primary-video">🎬 Nagraj 3 slajdy (12 s)</button>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. THREE JOYFUL, INFORMAL, NON-BANAL WISHES WITH FESTIVE HOLIDAY PALETTES
+    ========================================================================= */
+    const WISH_STYLES = [
+      {
+        pill: '🥂  SZCZĘŚLIWEGO NOWEGO ROKU  🥂',
+        headline: 'Hej, Przyjaciele! Wchodzimy w',
+        body: 'Na 2027 życzę Wam mniej „muszę”, a dużo więcej „chcę” — świetnej kawy, spontanicznych wyjazdów, ludzi, przy których ładują się baterie, i powodów do śmiechu aż do łez!',
+        signature: 'Ściskam mocno — Tamara',
+        bgTop: '#9e192d',
+        bgMid: '#c92a42',
+        bgBot: '#6e1022',
+        glowColor: 'rgba(255, 214, 112, 0.34)',
+        yearA: '#fff8dc',
+        yearB: '#ffd166',
+        yearShadow: 'rgba(92, 10, 24, 0.55)',
+        pillBg: '#ffd166',
+        pillText: '#4a0d18',
+        hillBack: '#751529',
+        hillFront: '#540d1c',
+        baubleL: '#1db993',
+        baubleR: '#ffd166'
+      },
+      {
+        pill: '🎄  ŚWIĄTECZNY BLASK & RADOŚĆ  🎄',
+        headline: 'Toast za super',
+        body: 'Niech w tym roku plan A wychodzi od razu, plan B okazuje się jeszcze lepszą przygodą, a jedynym zmartwieniem będzie pytanie: dokąd jedziemy na kolejny weekend!',
+        signature: 'Do zobaczenia na żywo! — Tamara',
+        bgTop: '#0d4f43',
+        bgMid: '#177562',
+        bgBot: '#0a362e',
+        glowColor: 'rgba(255, 222, 130, 0.32)',
+        yearA: '#fff9e6',
+        yearB: '#ffcb5c',
+        yearShadow: 'rgba(6, 40, 34, 0.55)',
+        pillBg: '#ff6b6b',
+        pillText: '#ffffff',
+        hillBack: '#0f4c40',
+        hillFront: '#083028',
+        baubleL: '#ff5e5b',
+        baubleR: '#ffd166'
+      },
+      {
+        pill: '🎆  CZAS NA DOBRE HISTORIE  🎆',
+        headline: 'Niech nas zaskoczy',
+        body: 'Kochani! Życzę Wam roku pełnego słońca w głowie, odwagi do małych szaleństw, dobrych wiadomości i takich zwykłych dni, po których człowiek myśli: ale było fajnie!',
+        signature: 'Bawcie się pięknie! — Tamara',
+        bgTop: '#16356b',
+        bgMid: '#245299',
+        bgBot: '#10244d',
+        glowColor: 'rgba(130, 224, 255, 0.28)',
+        yearA: '#ffffff',
+        yearB: '#ffe07d',
+        yearShadow: 'rgba(10, 22, 54, 0.55)',
+        pillBg: '#ff9f43',
+        pillText: '#231333',
+        hillBack: '#153466',
+        hillFront: '#0d2247',
+        baubleL: '#ff70a6',
+        baubleR: '#5ce6c8'
+      }
+    ];
+
+    /* =========================================================================
+       2. CANVAS SETUP (HD 1080x1080 FOR FACEBOOK)
+    ========================================================================= */
+    const canvas = document.getElementById('fbCardCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 1080;
+    const H = 1080;
+
+    const pillBtns = Array.from(document.querySelectorAll('.pill-btn'));
+    const confettiBtn = document.getElementById('confettiBtn');
+    const downloadPngBtn = document.getElementById('downloadPngBtn');
+    const recordVideoBtn = document.getElementById('recordVideoBtn');
+    const toastBox = document.getElementById('toastBox');
+
+    let currentStyleIdx = 0;
+    let slideFade = 1;
+    let isRecording = false;
+    let toastTimer = null;
+
+    const CONFETTI_COLORS = [
+      '#ff5e5b', '#ff9f43', '#ffd166', '#18b8a6', '#ff70a6', '#845ec2', '#f4c430'
+    ];
+
+    const bokehOrbs = [];
+    const fallingConfetti = [];
+    const burstPieces = [];
+    const floatingSparkles = [];
+    const champagneBubbles = [];
+    const snowflakes = [];
+    const fireworkSparks = [];
+
+    function showToast(msg, duration = 3800) {
+      toastBox.textContent = msg;
+      toastBox.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.remove('visible');
+      }, duration);
+    }
+
+    function switchSlide(idx, withCelebration = true) {
+      currentStyleIdx = idx % WISH_STYLES.length;
+      slideFade = 0.08;
+      pillBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.style) === currentStyleIdx));
+      if (withCelebration) {
+        launchFirework(230, 210);
+        launchFirework(850, 210);
+        popConfetti(W * 0.5, 270, 32);
+      }
+    }
+
+    function seedScene() {
+      bokehOrbs.length = 0;
+      fallingConfetti.length = 0;
+      floatingSparkles.length = 0;
+      champagneBubbles.length = 0;
+      snowflakes.length = 0;
+
+      // Rich warm Christmas bokeh lights in the background
+      const bokehColors = [
+        'rgba(255, 220, 125, 0.26)',
+        'rgba(255, 174, 88, 0.2)',
+        'rgba(255, 248, 220, 0.22)',
+        'rgba(255, 120, 140, 0.18)',
+        'rgba(92, 230, 200, 0.16)'
+      ];
+      for (let i = 0; i < 24; i++) {
+        bokehOrbs.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 95 + 32,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          phase: Math.random() * Math.PI * 2,
+          color: bokehColors[i % bokehColors.length]
+        });
+      }
+
+      // Rising festive champagne bubbles
+      for (let i = 0; i < 36; i++) {
+        champagneBubbles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 7 + 2.5,
+          vy: -(Math.random() * 1.4 + 0.55),
+          wobble: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.35 + 0.2
+        });
+      }
+
+      // Gentle crystalline winter snowflakes
+      for (let i = 0; i < 54; i++) {
+        snowflakes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 7 + 3.5,
+          vy: Math.random() * 1.0 + 0.45,
+          vx: (Math.random() - 0.5) * 0.45,
+          rot: Math.random() * Math.PI,
+          vRot: (Math.random() - 0.5) * 0.025,
+          alpha: Math.random() * 0.55 + 0.35
+        });
+      }
+
+      // Continuous cheerful confetti ribbons & stars
+      for (let i = 0; i < 42; i++) {
+        fallingConfetti.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          w: Math.random() * 13 + 7,
+          h: Math.random() * 7 + 4,
+          vy: Math.random() * 1.45 + 0.65,
+          vx: (Math.random() - 0.5) * 0.75,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.08,
+          wobble: Math.random() * Math.PI * 2,
+          shape: i % 4 === 0 ? 'circle' : (i % 5 === 0 ? 'star' : 'ribbon'),
+          color: CONFETTI_COLORS[i % CONFETTI_COLORS.length]
+        });
+      }
+
+      // Twinkling graphic 4-point festive stars
+      for (let i = 0; i < 20; i++) {
+        floatingSparkles.push({
+          x: 60 + Math.random() * (W - 120),
+          y: 90 + Math.random() * (H - 220),
+          size: Math.random() * 13 + 7,
+          phase: Math.random() * Math.PI * 2,
+          color: i % 2 === 0 ? '#fff6d6' : '#ffd166'
+        });
+      }
+    }
+
+    /* =========================================================================
+       3. JOYFUL CONFETTI POPPERS & BRIGHT FESTIVE FIREWORKS ENGINE
+    ========================================================================= */
+    function launchFirework(cx, cy) {
+      const originX = cx !== undefined ? cx : 150 + Math.random() * (W - 300);
+      const originY = cy !== undefined ? cy : 150 + Math.random() * 290;
+      const palette = ['#fff6cc', '#ffd166', '#ff9f43', '#ff70a6', '#5ce6c8', '#7cd4ff'];
+      const mainColor = palette[Math.floor(Math.random() * palette.length)];
+      const count = 54;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+        const speed = (i % 2 === 0 ? 1 : 0.65) * (Math.random() * 6.8 + 3.4);
+        fireworkSparks.push({
+          x: originX,
+          y: originY,
+          prevX: originX,
+          prevY: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: Math.random() * 4.8 + 2.6,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.009,
+          color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? '#ffd166' : mainColor)
+        });
+      }
+    }
+
+    function popConfetti(cx, cy, count = 48) {
+      const originX = cx !== undefined ? cx : 200 + Math.random() * (W - 400);
+      const originY = cy !== undefined ? cy : 180 + Math.random() * 300;
+      const brightPalette = ['#fff6cc', '#ffd166', '#ff9f43', '#ff70a6', '#5ce6c8', '#ffffff'];
+
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 9.5 + 3.5;
+        burstPieces.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.6,
+          w: Math.random() * 18 + 9,
+          h: Math.random() * 10 + 5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.24,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.007,
+          shape: i % 3 === 0 ? 'circle' : 'ribbon',
+          color: brightPalette[Math.floor(Math.random() * brightPalette.length)]
+        });
+      }
+    }
+
+    function launchPartyWave() {
+      launchFirework(220, 220);
+      popConfetti(220, 250, 42);
+      setTimeout(() => {
+        launchFirework(860, 220);
+        popConfetti(860, 250, 42);
+      }, 200);
+      setTimeout(() => {
+        launchFirework(540, 190);
+        popConfetti(540, 220, 48);
+      }, 420);
+      showToast('🎆 Salwa fajerwerków i konfetti odpalona!');
+    }
+
+    /* =========================================================================
+       4. DRAWING HELPERS (FESTIVE GARLANDS, PINE SPRIGS, SNOWFLAKES, TEXT)
+    ========================================================================= */
+    function drawRoundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawFourPointStar(x, y, size, color, alpha = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -size);
+      ctx.quadraticCurveTo(0, 0, size, 0);
+      ctx.quadraticCurveTo(0, 0, 0, size);
+      ctx.quadraticCurveTo(0, 0, -size, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -size);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSnowflake(x, y, r, rot, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(-r, 0);
+        ctx.lineTo(r, 0);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawFestiveGarland() {
+      // Lush dark-emerald pine boughs framing the top edge
+      ctx.save();
+      const boughPoints = [
+        [0, 12], [110, 34], [240, 22], [380, 36], [540, 20],
+        [700, 36], [840, 22], [970, 34], [1080, 12]
+      ];
+      ctx.strokeStyle = '#0d4a38';
+      ctx.lineWidth = 22;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      boughPoints.forEach(([px, py], i) => {
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Pine needles & snow dusting along the top garland
+      for (let x = 14; x < W; x += 22) {
+        const baseY = 22 + Math.sin(x * 0.018) * 10;
+        ctx.strokeStyle = x % 44 === 0 ? '#1d785b' : '#145e47';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(x, baseY);
+        ctx.lineTo(x - 14, baseY + 26);
+        ctx.moveTo(x, baseY);
+        ctx.lineTo(x + 14, baseY + 24);
+        ctx.stroke();
+
+        // Red holiday berries
+        if (x % 88 === 14) {
+          ctx.fillStyle = '#ff4d5a';
+          ctx.beginPath();
+          ctx.arc(x, baseY + 14, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Draped warm golden fairy-light garlands across top-left and top-right
+      const strands = [
+        { x0: -10, y0: 36, cx: 250, cy: 148, x1: 540, y1: 28 },
+        { x0: 540, y0: 28, cx: 830, cy: 148, x1: 1090, y1: 36 }
+      ];
+      const bulbColors = ['#fff5cc', '#ffd166', '#ff6b6b', '#5ce6c8', '#ff9f43'];
+
+      strands.forEach((s, sIdx) => {
+        ctx.beginPath();
+        ctx.moveTo(s.x0, s.y0);
+        ctx.quadraticCurveTo(s.cx, s.cy, s.x1, s.y1);
+        ctx.strokeStyle = 'rgba(255, 232, 175, 0.42)';
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        const steps = 10;
+        for (let i = 1; i < steps; i++) {
+          const t = i / steps;
+          const bx = (1 - t) * (1 - t) * s.x0 + 2 * (1 - t) * t * s.cx + t * t * s.x1;
+          const by = (1 - t) * (1 - t) * s.y0 + 2 * (1 - t) * t * s.cy + t * t * s.y1;
+          const pulse = 0.65 + 0.35 * Math.sin(tick * 3.4 + i * 0.9 + sIdx * 2);
+          const col = bulbColors[(i + sIdx * 2) % bulbColors.length];
+
+          const halo = ctx.createRadialGradient(bx, by + 7, 2, bx, by + 7, 34 * pulse);
+          halo.addColorStop(0, col);
+          halo.addColorStop(1, 'rgba(255, 209, 102, 0)');
+          ctx.globalAlpha = 0.72 * pulse;
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(bx, by + 7, 34 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(bx, by + 7, 8, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(bx - 2, by + 5, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      ctx.restore();
+    }
+
+    function drawHangingBauble(x, stringLen, radius, color, swingPhase) {
+      const swing = Math.sin(tick * 1.6 + swingPhase) * 0.06;
+      ctx.save();
+      ctx.translate(x, 22);
+      ctx.rotate(swing);
+
+      // Golden thread
+      ctx.strokeStyle = 'rgba(255, 224, 146, 0.8)';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, stringLen);
+      ctx.stroke();
+
+      // Gold ornament cap
+      ctx.fillStyle = '#ffd166';
+      drawRoundRect(-11, stringLen - 4, 22, 13, 4);
+      ctx.fill();
+
+      // Glossy glass bauble orb
+      const cy = stringLen + radius + 5;
+      const orbGrad = ctx.createRadialGradient(-radius * 0.32, cy - radius * 0.32, radius * 0.12, 0, cy, radius);
+      orbGrad.addColorStop(0, '#ffffff');
+      orbGrad.addColorStop(0.28, color);
+      orbGrad.addColorStop(1, 'rgba(20, 12, 24, 0.65)');
+
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = orbGrad;
+      ctx.beginPath();
+      ctx.arc(0, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Decorative golden star on bauble
+      drawFourPointStar(0, cy + 2, radius * 0.38, 'rgba(255, 248, 220, 0.85)', 0.9);
+
+      // Glass highlight
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+      ctx.beginPath();
+      ctx.ellipse(-radius * 0.34, cy - radius * 0.34, radius * 0.22, radius * 0.12, -0.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawFestiveWinterBottom(st) {
+      ctx.save();
+      // Soft snowy back hill
+      ctx.fillStyle = st.hillBack;
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, H - 145);
+      ctx.quadraticCurveTo(W * 0.26, H - 200, W * 0.52, H - 148);
+      ctx.quadraticCurveTo(W * 0.8, H - 96, W, H - 155);
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // Festive Christmas pine trees silhouette along left & right edges
+      const trees = [
+        { x: 75, y: H - 120, s: 1.15 },
+        { x: 155, y: H - 108, s: 0.85 },
+        { x: 220, y: H - 115, s: 0.65 },
+        { x: W - 78, y: H - 122, s: 1.18 },
+        { x: W - 160, y: H - 108, s: 0.82 },
+        { x: W - 228, y: H - 116, s: 0.62 }
+      ];
+      trees.forEach((tr, idx) => {
+        ctx.save();
+        ctx.translate(tr.x, tr.y);
+        ctx.scale(tr.s, tr.s);
+        ctx.fillStyle = '#0d4a39';
+        for (let tier = 0; tier < 3; tier++) {
+          const ty = -tier * 28;
+          const tw = 44 - tier * 10;
+          ctx.beginPath();
+          ctx.moveTo(0, ty - 48);
+          ctx.lineTo(-tw, ty + 10);
+          ctx.lineTo(tw, ty + 10);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Tiny warm twinkling Christmas tree lights
+        const glow = 0.6 + 0.4 * Math.sin(tick * 3.5 + idx);
+        ctx.fillStyle = `rgba(255, 224, 130, ${glow})`;
+        ctx.beginPath();
+        ctx.arc(0, -106, 4.5, 0, Math.PI * 2);
+        ctx.arc(-14, -46, 3.2, 0, Math.PI * 2);
+        ctx.arc(16, -24, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Foreground snow-dusted hill
+      ctx.fillStyle = st.hillFront;
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, H - 82);
+      ctx.quadraticCurveTo(W * 0.34, H - 122, W * 0.62, H - 78);
+      ctx.quadraticCurveTo(W * 0.86, H - 44, W, H - 88);
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // Crisp snowy rim highlight
+      ctx.strokeStyle = 'rgba(255, 250, 240, 0.38)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, H - 82);
+      ctx.quadraticCurveTo(W * 0.34, H - 122, W * 0.62, H - 78);
+      ctx.quadraticCurveTo(W * 0.86, H - 44, W, H - 88);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawWrappedText(text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      const lines = [];
+      let current = '';
+
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+
+      const startY = y - ((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((line, i) => {
+        ctx.fillText(line, x, startY + i * lineHeight);
+      });
+    }
+
+    /* =========================================================================
+       5. MAIN 1080x1080 FESTIVE & JOYFUL NEW YEAR'S CARD RENDERER
+    ========================================================================= */
+    let tick = 0;
+    function renderCard() {
+      tick += 0.016;
+      if (slideFade < 1) {
+        slideFade = Math.min(1, slideFade + 0.045);
+      }
+      const st = WISH_STYLES[currentStyleIdx];
+
+      // 1. Rich, Joyful Holiday Background Gradient (Red / Emerald / Winter Blue)
+      const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.38, 40, W * 0.5, H * 0.5, W * 0.78);
+      bgGrad.addColorStop(0, st.bgMid);
+      bgGrad.addColorStop(0.55, st.bgTop);
+      bgGrad.addColorStop(1, st.bgBot);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Warm Festive Radial Glow & Subtle Rotating Starburst Behind "2027"
+      const centerGlow = ctx.createRadialGradient(W * 0.5, 415, 20, W * 0.5, 415, 380);
+      centerGlow.addColorStop(0, st.glowColor);
+      centerGlow.addColorStop(1, 'rgba(255, 214, 112, 0)');
+      ctx.fillStyle = centerGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.translate(W * 0.5, 415);
+      ctx.rotate(tick * 0.08);
+      const rayCount = 16;
+      for (let i = 0; i < rayCount; i++) {
+        ctx.rotate((Math.PI * 2) / rayCount);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-22, -560);
+        ctx.lineTo(22, -560);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255, 240, 195, 0.065)';
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 3. Warm Christmas Bokeh Light Orbs
+      for (const o of bokehOrbs) {
+        o.phase += 0.02;
+        o.x += o.vx;
+        o.y += o.vy;
+        if (o.x < -o.r) o.x = W + o.r;
+        if (o.x > W + o.r) o.x = -o.r;
+        if (o.y < -o.r) o.y = H + o.r;
+        if (o.y > H + o.r) o.y = -o.r;
+
+        ctx.save();
+        ctx.globalAlpha = 0.75 + 0.25 * Math.sin(o.phase);
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        ctx.fillStyle = o.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 4. Rising Festive Champagne Bubbles
+      for (const b of champagneBubbles) {
+        b.wobble += 0.03;
+        b.y += b.vy;
+        b.x += Math.sin(b.wobble) * 0.5;
+        if (b.y < -20) {
+          b.y = H + 20;
+          b.x = Math.random() * W;
+        }
+        ctx.save();
+        ctx.globalAlpha = b.alpha;
+        ctx.strokeStyle = '#ffe299';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 5. Gentle Crystalline Winter Snowflakes
+      for (const sf of snowflakes) {
+        sf.y += sf.vy;
+        sf.x += sf.vx + Math.sin(tick + sf.y * 0.01) * 0.3;
+        sf.rot += sf.vRot;
+        if (sf.y > H + 20) {
+          sf.y = -20;
+          sf.x = Math.random() * W;
+        }
+        drawSnowflake(sf.x, sf.y, sf.r, sf.rot, sf.alpha);
+      }
+
+      // 6. Snowy Christmas Forest & Hills Along Bottom
+      drawFestiveWinterBottom(st);
+
+      // 7. Elegant Golden Inner Festive Border (keeps full background visible!)
+      ctx.save();
+      drawRoundRect(34, 34, W - 68, H - 68, 36);
+      ctx.strokeStyle = 'rgba(255, 224, 146, 0.48)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+
+      // 8. Hanging Glossy Christmas Baubles & Top Pine Garland with Fairy Lights
+      drawHangingBauble(115, 118, 44, st.baubleL, 0);
+      drawHangingBauble(W - 115, 134, 48, st.baubleR, 2.2);
+      drawFestiveGarland();
+
+      // 9. Twinkling Golden Sparkles Around the Sky
+      for (const sp of floatingSparkles) {
+        sp.phase += 0.045;
+        const scale = 0.6 + 0.4 * Math.sin(sp.phase);
+        drawFourPointStar(sp.x, sp.y, sp.size * scale, sp.color, 0.85);
+      }
+
+      // 10. Bright, Vivid Fireworks with Glowing Trails!
+      for (let i = fireworkSparks.length - 1; i >= 0; i--) {
+        const fw = fireworkSparks[i];
+        fw.prevX = fw.x;
+        fw.prevY = fw.y;
+        fw.x += fw.vx;
+        fw.y += fw.vy;
+        fw.vx *= 0.962;
+        fw.vy = fw.vy * 0.962 + 0.055;
+        fw.life -= fw.decay;
+        if (fw.life <= 0) {
+          fireworkSparks.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = fw.life;
+        ctx.strokeStyle = fw.color;
+        ctx.lineWidth = Math.max(1.5, fw.r * fw.life * 0.9);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(fw.prevX, fw.prevY);
+        ctx.lineTo(fw.x, fw.y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(fw.x, fw.y, fw.r * fw.life * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 11. Slide Content (with smooth crossfade between the 3 slides)
+      ctx.save();
+      ctx.globalAlpha = slideFade;
+
+      // Top Cheerful Festive Pill Badge
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      const pillW = ctx.measureText(st.pill).width + 66;
+      drawRoundRect((W - pillW) / 2, 162, pillW, 54, 27);
+      ctx.fillStyle = st.pillBg;
+      ctx.fill();
+      ctx.fillStyle = st.pillText;
+      ctx.fillText(st.pill, W * 0.5, 190);
+
+      // Upbeat Headline
+      ctx.font = 'italic 600 50px "Fraunces", Georgia, serif';
+      ctx.fillStyle = '#fff9ee';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+      ctx.shadowBlur = 12;
+      ctx.fillText(st.headline, W * 0.5, 282);
+      ctx.shadowBlur = 0;
+
+      // Bold, Joyful "2027" with Luminous Festive Gold Gradient
+      const bounce = Math.sin(tick * 2.2) * 5;
+      ctx.font = '800 228px "Fraunces", Georgia, serif';
+
+      ctx.fillStyle = st.yearShadow;
+      ctx.fillText('2027', W * 0.5 + 8, 438 + bounce + 10);
+
+      const numGrad = ctx.createLinearGradient(250, 320, 830, 510);
+      numGrad.addColorStop(0, st.yearA);
+      numGrad.addColorStop(0.55, st.yearB);
+      numGrad.addColorStop(1, '#ff9f43');
+      ctx.shadowColor = 'rgba(255, 209, 102, 0.45)';
+      ctx.shadowBlur = 24;
+      ctx.fillStyle = numGrad;
+      ctx.fillText('2027', W * 0.5, 438 + bounce);
+      ctx.shadowBlur = 0;
+
+      // Frosted Festive Glass Box ONLY around the wish text for crisp readability
+      ctx.save();
+      drawRoundRect(110, 566, W - 220, 266, 32);
+      ctx.fillStyle = 'rgba(18, 12, 24, 0.36)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 232, 175, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Warm, Natural, Non-Banal Wish Paragraph
+      ctx.font = '500 34px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = '#fffaf0';
+      drawWrappedText(st.body, W * 0.5, 700, 770, 52);
+
+      // Handwritten Warm Signature
+      ctx.font = '700 58px "Caveat", cursive';
+      ctx.fillStyle = '#ffd166';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
+      ctx.shadowBlur = 10;
+      ctx.fillText(st.signature, W * 0.5, 902);
+      ctx.shadowBlur = 0;
+
+      // Subtle slide progress dots (1 · 2 · 3)
+      for (let d = 0; d < WISH_STYLES.length; d++) {
+        const dx = W * 0.5 + (d - 1) * 28;
+        const dy = 964;
+        ctx.beginPath();
+        ctx.arc(dx, dy, d === currentStyleIdx ? 7.5 : 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = d === currentStyleIdx ? '#ffd166' : 'rgba(255, 255, 255, 0.35)';
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 12. Falling Joyful Confetti Layer (foreground)
+      for (const c of fallingConfetti) {
+        c.wobble += 0.04;
+        c.rot += c.vRot;
+        c.y += c.vy;
+        c.x += c.vx + Math.sin(c.wobble) * 0.8;
+        if (c.y > H + 25) {
+          c.y = -25;
+          c.x = Math.random() * W;
+        }
+        if (c.x < -25) c.x = W + 25;
+        if (c.x > W + 25) c.x = -25;
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.color;
+        ctx.globalAlpha = 0.85;
+        if (c.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, c.h * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (c.shape === 'star') {
+          drawFourPointStar(0, 0, c.w * 0.65, c.color, 0.9);
+        } else {
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        }
+        ctx.restore();
+      }
+
+      // 13. Burst Confetti Poppers
+      for (let i = burstPieces.length - 1; i >= 0; i--) {
+        const b = burstPieces[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vx *= 0.975;
+        b.vy = b.vy * 0.975 + 0.14;
+        b.rot += b.vRot;
+        b.life -= b.decay;
+
+        if (b.life <= 0) {
+          burstPieces.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.globalAlpha = Math.min(1, b.life * 1.4);
+        ctx.fillStyle = b.color;
+        if (b.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, b.h * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderCard);
+    }
+
+    /* =========================================================================
+       6. EXPORT: DOWNLOAD HD PNG OR 12-SECOND 3-SLIDE ANIMATION FOR FACEBOOK
+    ========================================================================= */
+    function downloadPng() {
+      try {
+        if (burstPieces.length < 10) {
+          launchFirework(210, 210);
+          launchFirework(870, 210);
+          popConfetti(220, 240, 22);
+          popConfetti(860, 240, 22);
+        }
+        setTimeout(() => {
+          const link = document.createElement('a');
+          link.download = `kartka-noworoczna-2027-slajd-${currentStyleIdx + 1}.png`;
+          link.href = canvas.toDataURL('image/png', 1.0);
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('📷 Obrazek PNG zapisany! Wrzucaj prosto na Facebooka jako zdjęcie.');
+        }, 140);
+      } catch (err) {
+        showToast('Nie udało się zapisać obrazka — spróbuj kliknąć prawym przyciskiem na kartkę.');
+      }
+    }
+
+    function recordFacebookVideo() {
+      if (isRecording) return;
+      if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+        showToast('Ta przeglądarka nie obsługuje nagrywania wideo — użyj przycisku Pobierz obrazek (PNG).', 4500);
+        return;
+      }
+
+      try {
+        const stream = canvas.captureStream(30);
+        const preferredTypes = [
+          'video/mp4;codecs=avc1.42E01E',
+          'video/mp4',
+          'video/webm;codecs=vp9',
+          'video/webm;codecs=vp8',
+          'video/webm'
+        ];
+        const mimeType = preferredTypes.find((t) => MediaRecorder.isTypeSupported(t)) || '';
+        const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+
+        const recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 4800000 } : undefined);
+        const chunks = [];
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          isRecording = false;
+          recordVideoBtn.disabled = false;
+          recordVideoBtn.classList.remove('recording');
+          recordVideoBtn.textContent = '🎬 Nagraj 3 slajdy (12 s)';
+
+          const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `kartka-2027-3-slajdy-fb.${ext}`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+          showToast(`🎬 Gotowe! Filmik z 3 slajdami (.${ext}) zapisany — wrzuć prosto na Facebooka!`, 5000);
+        };
+
+        isRecording = true;
+        recordVideoBtn.disabled = true;
+        recordVideoBtn.classList.add('recording');
+
+        // Start cleanly from Slide 1 -> Slide 2 at 4s -> Slide 3 at 8s -> Stop at 12s
+        let secondsLeft = 12;
+        recordVideoBtn.textContent = `🔴 Nagrywanie 3 slajdów… ${secondsLeft} s`;
+        showToast('🎬 Nagrywam 12-sekundową świąteczno-noworoczną animację (3 slajdy)…', 3000);
+
+        switchSlide(0, true);
+        recorder.start();
+
+        setTimeout(() => {
+          if (isRecording) switchSlide(1, true);
+        }, 4000);
+
+        setTimeout(() => {
+          if (isRecording) switchSlide(2, true);
+        }, 8000);
+
+        setTimeout(() => {
+          if (isRecording) launchPartyWave();
+        }, 10200);
+
+        const countdown = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft > 0) {
+            recordVideoBtn.textContent = `🔴 Nagrywanie 3 slajdów… ${secondsLeft} s`;
+          } else {
+            clearInterval(countdown);
+            if (recorder.state === 'recording') {
+              recorder.stop();
+            }
+          }
+        }, 1000);
+      } catch (err) {
+        isRecording = false;
+        recordVideoBtn.disabled = false;
+        recordVideoBtn.classList.remove('recording');
+        recordVideoBtn.textContent = '🎬 Nagraj 3 slajdy (12 s)';
+        showToast('Nie udało się nagrać wideo w tej przeglądarce — użyj przycisku PNG.');
+      }
+    }
+
+    /* =========================================================================
+       7. EVENT LISTENERS & INITIALIZATION
+    ========================================================================= */
+    pillBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (isRecording) return;
+        switchSlide(Number(btn.dataset.style), true);
+      });
+    });
+
+    document.getElementById('canvasFrame').addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * W;
+      const y = ((e.clientY - rect.top) / rect.height) * H;
+      launchFirework(x, y);
+      popConfetti(x, y, 36);
+    });
+
+    confettiBtn.addEventListener('click', launchPartyWave);
+    downloadPngBtn.addEventListener('click', downloadPng);
+    recordVideoBtn.addEventListener('click', recordFacebookVideo);
+
+    window.onload = function () {
+      seedScene();
+      const startLoop = () => {
+        renderCard();
+        setTimeout(launchPartyWave, 300);
+        // Periodic festive fireworks so the card stays lively & celebratory
+        setInterval(() => {
+          if (!document.hidden) {
+            launchFirework();
+          }
+        }, 2200);
+      };
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(startLoop);
+      } else {
+        startLoop();
+      }
+    };
+  </script>
+</body>
+</html>
